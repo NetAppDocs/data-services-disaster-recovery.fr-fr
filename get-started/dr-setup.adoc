@@ -124,9 +124,7 @@ Pour configurer un environnement VMware Cloud sur AWS, suivez les étapes décri
 [[private-cloud]]
 == Cloud privé
 
-Vous pouvez utiliser Disaster Recovery pour protéger les VM VMware hébergées sur un ou plusieurs clusters vCenter en répliquant les datastores des VM vers un autre cluster vCenter, soit dans le même datacenter privé, soit vers un datacenter privé ou colocalisé distant.
-
-Pour les situations sur site vers sur site, installez l’agent de console sur l’un des sites physiques.
+Vous pouvez utiliser Disaster Recovery pour protéger les VMware VMs hébergées sur un ou plusieurs clusters vCenter en répliquant les datastores des VM vers un autre cluster vCenter, soit dans le même datacenter privé, soit vers un datacenter privé ou colocalisé distant. Pour les situations sur site à sur site dans NetApp Console, installez le Console agent sur l’un des sites physiques.
 
 La reprise après sinistre prend en charge la réplication de site à site via Ethernet et TCP/IP. Assurez-vous qu’une bande passante suffisante est disponible pour prendre en charge les taux de modification des données sur les machines virtuelles du site de production afin que toutes les modifications puissent être répliquées vers le site de reprise après sinistre dans le délai de l’objectif de point de récupération (RPO).
 
@@ -135,7 +133,7 @@ La reprise après sinistre prend en charge la réplication de site à site via E
 [[get-ready-for-on-premises-to-on-premises-protection]]
 === Préparez-vous à une protection sur site vers sur site
 
-Avant de configurer Disaster Recovery pour la protection on-premises à on-premises, assurez-vous que les exigences suivantes sont satisfaites :
+Avant de configurer la reprise après sinistre pour la protection locale à locale dans NetApp Console ou NetApp Console local, assurez-vous que les conditions suivantes sont remplies :
 
 * Stockage de l'ONTAP
 +

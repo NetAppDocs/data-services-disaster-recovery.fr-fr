@@ -14,6 +14,9 @@ Un agent NetApp Console vous permet de connecter vos déploiements NetApp Consol
 Pour la reprise après sinistre, ces actions orchestrent les clusters VMware vCenter et les instances de stockage ONTAP en utilisant les API natives de chaque service afin de protéger les machines virtuelles de production exécutées sur site. Bien que l’agent Console puisse être installé dans n’importe lequel de vos emplacements réseau, nous recommandons d’installer l’agent Console sur le site de reprise après sinistre pour la reprise après sinistre. L’installation sur le site de reprise après sinistre garantit qu’en cas de défaillance du site principal, l’interface utilisateur de la console NetApp maintient sa connexion à l’agent Console et peut orchestrer le processus de reprise sur ce site de reprise après sinistre.
 
 
+NOTE: Pour NetApp Console local, un agent Console n'est pas nécessaire.
+
+
 
 [[installation]]
 == Installation

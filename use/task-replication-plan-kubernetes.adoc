@@ -110,7 +110,8 @@ Lors de la configuration de la fréquence des instantanés, vous devez choisir u
 
 . Sélectionnez *Ajouter AppVault* pour créer l’AppVault dans lequel les données de protection seront enregistrées. Vous pouvez également link:task-appvault.html["gérer AppVaults"] depuis la page Paramètres.
 +
-.. Saisissez un *Nom* et sélectionnez l'*Agent de console* auquel AppVault doit être connecté.
+.. Saisissez un *Nom* pour l'AppVault.
+.. Pour les déploiements NetApp Console, sélectionnez le *Console agent* auquel la AppVault doit être connectée.
 .. Sélectionnez le *fournisseur* de cloud pour héberger AppVault.
 .. En fonction du fournisseur sélectionné, NetApp Disaster Recovery renseigne les abonnements cloud déjà configurés.
 +

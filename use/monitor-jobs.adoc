@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: use/monitor-jobs.html 
-keywords: disaster recovery, bluexp disaster recovery, failover, failback, replicate, fail over, fail back, vmware, vcenter, monitor, bluexp 
+keywords: disaster recovery, bluexp disaster recovery, failover, failback, replicate, fail over, fail back, vmware, vcenter, monitor 
 summary: Surveillez les tâches dans NetApp Disaster Recovery pour consulter leur historique, auditer les opérations des utilisateurs et suivre les opérations potentiellement problématiques ou ayant expiré. 
 ---
 = Surveiller les tâches de NetApp Disaster Recovery
@@ -19,7 +19,7 @@ Surveillez les tâches NetApp Disaster Recovery pour consulter leur historique, 
 [[about-job-monitoring]]
 == À propos du suivi des tâches
 
-Si vous relancez une tâche de découverte, de resynchronisation, de conformité, de protection, de plan de réplication ou de conservation des sauvegardes ayant échoué, été annulée ou expiré, Disaster Recovery enregistre cette nouvelle exécution comme une nouvelle tâche et consigne l'utilisateur qui l'a lancée, ce qui vous permet de voir qui a effectué chaque action. Les relances des opérations de restauration, de basculement et de migration sont répertoriées sous la tâche d'origine, et l'utilisateur qui a lancé la nouvelle exécution n'y figure pas.
+Si vous relancez une tâche de découverte, de resynchronisation, de conformité, de protection, de plan de réplication ou de conservation des sauvegardes ayant échoué, été annulée ou expiré, Disaster Recovery enregistre cette nouvelle exécution comme une nouvelle tâche. Pour les requêtes non masquées, la tâche indique l'utilisateur qui a lancé la relance, ce qui vous permet de voir qui a effectué l'action. Les relances des opérations de failback, de failover et de migration sont répertoriées sous la tâche d'origine, et l'utilisateur qui a lancé la nouvelle exécution n'y figure pas.
 
 
 

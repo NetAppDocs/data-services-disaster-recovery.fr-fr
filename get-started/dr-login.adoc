@@ -41,8 +41,7 @@ image:draas-landing6-free-trial.png["Capture d'écran de la page d'accueil pour 
 Sinon, le tableau de bord de reprise après incident s'affiche.
 
 +
-** Si vous n'avez pas encore ajouté un agent NetApp Console, ajoutez-en un. Pour plus de détails, consultez https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html["En savoir plus sur les agents de console"^].
-** Si vous êtes un utilisateur de la console disposant d'un agent existant, lorsque vous sélectionnez *Disaster recovery*, un message vous invitant à vous inscrire apparaît.
+** Pour NetApp Console, si vous n'avez pas ajouté d'agent Console, veuillez en ajouter un. Pour plus de détails, reportez-vous à https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html["En savoir plus sur les agents de console"^]. Si vous êtes un utilisateur de NetApp Console avec un agent existant, lorsque vous sélectionnez *Disaster recovery*, un message relatif à l'inscription s'affiche.
 ** Si vous utilisez déjà le service, lorsque vous sélectionnez « Récupération après sinistre », le tableau de bord apparaît.
 +
 image:dr-dashboard.png["Tableau de bord de reprise après incident"]

@@ -36,14 +36,15 @@ La reprise après sinistre prend en charge les cibles de protection suivantes :
 * VMware Cloud (VMC) sur AWS avec Amazon FSx for NetApp ONTAP
 
 
+Pour NetApp Console, Disaster Recovery prend en charge les configurations sur site et dans le cloud. Pour NetApp Console local, Disaster Recovery prend uniquement en charge les configurations sur site à sur site.
+
 .Quels types de magasins de données sont pris en charge par NetApp Disaster Recovery ?
 Pour les charges de travail VMware, NetApp Disaster Recovery prend en charge les types de banques de données suivants :
 
 * Banques de données NFS hébergées sur des volumes FlexVol ONTAP résidant sur des clusters ONTAP
 * Banques de données du système de fichiers de machine virtuelle VMware vSphere (VMFS) utilisant le protocole iSCSI ou FC
+* Pour les charges de travail Kubernetes, la reprise après sinistre protège les volumes persistants provisionnés via NetApp Trident sur le stockage ONTAP.
 
-
-Pour les charges de travail Kubernetes, la reprise après sinistre protège les volumes persistants provisionnés via NetApp Trident sur le stockage ONTAP.
 
 
 
@@ -51,12 +52,13 @@ Pour les charges de travail Kubernetes, la reprise après sinistre protège les 
 == Licence et coût
 
 .Quelles sont les options de licence disponibles pour la reprise après sinistre ?
-NetApp Disaster Recovery propose les options de licence suivantes :
+Disaster Recovery prend en charge deux options de licence :
 
-* Un essai gratuit de 30 jours (aucune limite de capacité n'est appliquée pendant l'essai)
-* Un abonnement à la carte (PAYGO) auprès d'Amazon Web Services (AWS) Marketplace, d'Azure Marketplace ou de Google Cloud Marketplace
-* Apportez votre propre licence (BYOL), qui est un fichier de licence NetApp (NLF) que vous obtenez auprès de votre représentant commercial NetApp et que vous activez à l'aide du numéro de série de la licence dans la NetApp Console
+* Un abonnement avec paiement à l'utilisation (PAYGO) provenant d'une place de marché d'hyperscaler, disponible uniquement pour les déploiements de NetApp Console.
+* Apportez votre propre licence (BYOL), qui est un fichier de licence NetApp (NLF) que vous obtenez auprès de votre représentant commercial NetApp et que vous activez à l'aide du numéro de série de la licence dans la NetApp Console. Les licences BYOL sont requises pour les déploiements locaux de NetApp Console. Elles sont également disponibles pour les déploiements de NetApp Console.
 
+
+Disaster Recovery propose également un essai gratuit de 30 jours. Aucune limite de capacité n'est appliquée pendant l'essai.
 
 Les frais de reprise après sinistre sont calculés en fonction de la capacité utilisée des datastores sur le site source lorsqu'il existe au moins une machine virtuelle ou une ressource Kubernetes disposant d'un plan de réplication.
 
@@ -74,14 +76,16 @@ Vous pouvez acheter une licence ou vous abonner à tout moment et vous ne serez 
 == Environnements et infrastructures pris en charge
 
 .Quelles topologies d'infrastructure NetApp Disaster Recovery prend-il en charge ?
-La reprise après sinistre prend en charge les topologies suivantes :
+La reprise après incident dans les déploiements de NetApp Console prend en charge les topologies suivantes :
 
-* Reprise après sinistre hybride dans le cloud qui réplique un centre de données VMware plus ONTAP sur site vers une infrastructure de reprise après sinistre AWS basée sur VMware Cloud on AWS ou Amazon Elastic VMware Service (EVS) et Amazon FSx for NetApp ONTAP
-* Solution de reprise après sinistre (DR) dans un cloud privé qui réplique une infrastructure VMware plus ONTAP vCenter vers une autre infrastructure VMware plus ONTAP vCenter
-* Cloud DR qui réplique une infrastructure de reprise après sinistre AWS basée sur VMware Cloud on AWS ou EVS vers une autre infrastructure de reprise après sinistre basée sur AWS utilisant FSx for NetApp ONTAP
-* Reprise après sinistre hybride dans le cloud qui réplique un centre de données VMware plus ONTAP sur site vers une infrastructure de reprise après sinistre Google Cloud basée sur Google Cloud VMware Engine et Google Cloud NetApp Volumes
-* Reprise après sinistre (DR) Kubernetes-à-Kubernetes entre clusters utilisant le stockage ONTAP géré par Trident
+* Reprise après incident hybride dans le cloud qui réplique un centre de données VMware et ONTAP sur site vers une infrastructure de reprise après sinistre AWS basée sur VMware Cloud on AWS ou Amazon Elastic VMware Service (EVS) et Amazon FSx for NetApp ONTAP
+* reprise après incident de cloud privé qui réplique une infrastructure VMware + ONTAP sur site avec vCenter vers une autre infrastructure VMware + ONTAP sur site avec vCenter
+* reprise après incident dans le cloud qui réplique une infrastructure de reprise après incident AWS basée sur VMware Cloud on AWS ou EVS vers une autre infrastructure de reprise après incident basée sur AWS utilisant FSx for NetApp ONTAP
+* Reprise après incident hybride dans le cloud qui réplique un datacenter VMware plus ONTAP sur site vers une infrastructure de reprise après incident Google Cloud basée sur Google Cloud VMware Engine et Google Cloud NetApp Volumes
+* Reprise après incident Kubernetes-à-Kubernetes entre clusters utilisant un stockage ONTAP géré par Trident
 
+
+Pour NetApp Console local, la reprise après incident prend uniquement en charge la reprise après incident de sur site à sur site.
 
 
 
@@ -105,6 +109,9 @@ Pour la liste complète, voir link:dr-prerequisites.html["Prérequis pour la rep
 Un agent Console est un composant logiciel qui permet à la NetApp Console de communiquer avec votre stockage ONTAP et vos clusters VMware vCenter ou vos clusters Kubernetes. Il est nécessaire au bon fonctionnement de Disaster Recovery. L’agent réside dans votre réseau privé (soit dans un centre de données sur site, soit dans un VPC cloud) et communique avec vos instances de stockage ONTAP et vos clusters vCenter ou vos clusters Kubernetes.
 
 Pour la reprise après sinistre d’un environnement on-premises vers un autre, installez le Console agent on-premises sur le site de reprise après sinistre. Pour la reprise après sinistre d’un environnement on-premises vers AWS, installez le Console agent for AWS dans votre VPC AWS. Les clusters vCenter source et de destination, ou les clusters Kubernetes, doivent utiliser le même Console agent. La reprise après sinistre fonctionne uniquement avec le déploiement du Console agent en mode standard.
+
+
+NOTE: Aucun agent Console n'est requis pour les déploiements locaux de NetApp Console.
 
 .De quoi un cluster Kubernetes a-t-il besoin avant de pouvoir être protégé ?
 Chaque cluster Kubernetes doit avoir NetApp Trident installé, un backend ONTAP et une classe de stockage configurés, ainsi que les CRD de snapshots de volumes et le contrôleur installés. Les applications doivent utiliser des volumes persistants provisionnés via la classe de stockage Trident. Lorsque vous ajoutez un cluster Kubernetes en tant que site, NetApp Disaster Recovery vous guide pour installer et enregistrer Trident Protect sur ce cluster. Voir link:task-kubernetes-requirements.html["Exigences relatives au cluster Kubernetes pour la reprise après sinistre"] pour les commandes étape par étape et les vérifications.

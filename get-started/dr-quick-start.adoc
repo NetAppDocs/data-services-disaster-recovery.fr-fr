@@ -19,7 +19,7 @@ Apprenez à configurer NetApp Disaster Recovery, en veillant à ce que votre sys
 Le rôle de _Super admin_ ou d'_Organization admin_ est requis pour déployer un agent Console et attribuer des autorisations.
 
 [role="quick-margin-list"]
-* link:https://docs.netapp.com/us-en/console-setup-admin/concept-agent-install-options.html["Déployer un agent de console"^]
+* link:https://docs.netapp.com/us-en/console-setup-admin/concept-agent-install-options.html["Pour la reprise après sinistre dans NetApp Console, déployez un agent Console"^]
 * link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-disaster-rec-roles.html["Examinez les rôles des utilisateurs de NetApp Disaster Recovery et attribuez des autorisations aux utilisateurs qui en ont besoin"^]
 * link:../get-started/dr-prerequisites.html["Assurez-vous que votre système répond à ces exigences"]
 * Assurez-vous de respecter les exigences appropriées pour votre type de charge de travail :

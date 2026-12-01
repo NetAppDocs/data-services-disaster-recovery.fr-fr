@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: get-started/dr-intro.html 
-keywords: how netapp disaster recovery works, what is disaster recovery, bluexp, vmware, vcenter, draas, replicate, failover, failback, fail over, fail back, vmware cloud, netapp intelligent services, kubernetes, trident protect, openshift 
+keywords: how netapp disaster recovery works, what is disaster recovery, bluexp, vmware, vcenter, draas, replicate, failover, failback, fail over, fail back, vmware cloud, netapp intelligent services, kubernetes, trident protect, openshift, netapp console, netapp console local 
 summary: 'La reprise après sinistre vers le cloud constitue un moyen résilient et économique de protéger les workloads contre les pannes de site et les événements de corruption des données. Avec NetApp Disaster Recovery, vous pouvez répliquer vos workloads VMware et Kubernetes sur site exécutés sur un stockage ONTAP vers un site de reprise après sinistre. Les workloads VMware peuvent être répliqués vers un centre de données VMware défini par logiciel dans un cloud public à l"aide du stockage cloud NetApp ou vers un autre environnement VMware sur site avec un stockage ONTAP.' 
 ---
 = En savoir plus sur la NetApp Disaster Recovery
@@ -35,13 +35,13 @@ image:../use/evs-console-architecture.png["Schéma illustrant les composantes de
 [[netapp-console]]
 == NetApp Console
 
-La reprise après sinistre est accessible via NetApp Console.
+Disaster Recovery est accessible via la NetApp Console et la NetApp Console local.
 
 La NetApp Console fournit une gestion centralisée des services de stockage et de données NetApp dans les environnements sur site et cloud à l'échelle de l'entreprise. La console est requise pour accéder aux services de données NetApp et les utiliser. En tant qu'interface de gestion, il vous permet de gérer de nombreuses ressources de stockage à partir d'une seule interface. Les administrateurs de console peuvent contrôler l’accès au stockage et aux services pour tous les systèmes de l’entreprise.
 
 Vous n'avez besoin ni de licence ni d'abonnement pour commencer à utiliser NetApp Console et vous n'encourez des frais que lorsque vous devez déployer des agents Console dans votre cloud pour assurer la connectivité à vos systèmes de stockage ou aux services de données NetApp. Cependant, certains services de données NetApp accessibles depuis la Console sont sous licence ou nécessitent un abonnement.
 
-Apprenez-en davantage sur le https://docs.netapp.com/us-en/console-setup-admin/concept-overview.html["NetApp Console"] .
+Apprenez-en davantage sur le  https://docs.netapp.com/us-en/console-setup-admin/concept-overview.html["NetApp Console"^] et link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.html["NetApp Console locale"^].
 
 
 
@@ -102,10 +102,10 @@ Vous pouvez utiliser les types de licences suivants :
 
 * Inscrivez-vous pour un essai gratuit de 30 jours.
 * Achetez un abonnement à la carte (PAYGO) sur la Marketplace Amazon Web Services (AWS), la Marketplace Azure ou la Marketplace Google Cloud. Cette licence vous permet d’acquérir une licence de capacité protégée fixe sans engagement à long terme.
-* Apportez votre propre licence (BYOL), qui est un fichier de licence NetApp (NLF) que vous obtenez auprès de votre représentant commercial NetApp . Vous pouvez utiliser le numéro de série de la licence pour activer le BYOL dans la NetApp Console.
+* Bring your own license (BYOL), qui est un fichier de licence NetApp (NLF) que vous obtenez auprès de votre représentant commercial NetApp. Vous pouvez utiliser le numéro de série de la licence pour activer le BYOL dans la NetApp Console. Pour NetApp Console local, vous devez utiliser une licence BYOL.
 
 
-Les licences pour tous les services de données NetApp sont gérées via des abonnements dans la NetApp Console.  Après avoir configuré votre BYOL, vous pouvez voir une licence active pour le service dans la console.
+Les licences de tous les services de données NetApp sont gérées via des abonnements dans la NetApp Console ou NetApp Console local. Une fois votre BYOL configuré, vous pouvez voir une licence active pour le service dans la Console.
 
 Disaster Recovery est concédé sous licence en fonction du volume de données hébergé sur les volumes ONTAP protégés. Le service détermine quels volumes doivent être pris en compte à des fins de licence en associant les VM protégées à leurs datastores vCenter. Chaque datastore est hébergé sur un volume ONTAP ou une LUN. La capacité utilisée signalée par ONTAP pour ce volume ou cette LUN est utilisée pour déterminer la licence. Le calcul de la licence est effectué de la même manière pour les workloads Kubernetes.
 
@@ -154,7 +154,14 @@ Pour les workloads Kubernetes, Disaster Recovery utilise Trident Protect pour pr
 La reprise après sinistre utilise les composants suivants :
 
 * * NetApp Console* : L'interface utilisateur pour la gestion de vos plans de reprise après sinistre.  Vous pouvez utiliser la NetApp Console pour créer et gérer des plans de réplication, des groupes de ressources et des opérations de basculement dans vos environnements locaux et cloud.
++
+*NetApp Console local*: Disaster Recovery est également disponible avec NetApp Console local, qui s'exécute dans votre propre infrastructure, pour les configurations de reprise après incident sur site à sur site.
+
 * *Console agent* : composant logiciel léger qui s’exécute dans votre réseau hébergé dans le cloud ou dans votre environnement VMware sur site. Il communique avec la NetApp Console et gère la réplication des données entre votre environnement sur site et le site de reprise d’activité. Le Console agent est installé sur une machine virtuelle dans votre environnement VMware. Pour les workloads Kubernetes, le Console agent communique de la même manière avec vos clusters Kubernetes.
++
+
+NOTE: Aucun agent Console n'est requis pour la reprise après sinistre avec NetApp Console local.
+
 * *Clusters de stockage ONTAP* : Les clusters de stockage ONTAP sont les principaux systèmes de stockage qui hébergent vos workloads VMware et Kubernetes. Les clusters de stockage ONTAP fournissent l’infrastructure de stockage sous-jacente à vos plans de reprise d’activité. Disaster Recovery utilise les API de stockage ONTAP pour gérer les clusters de stockage ONTAP, tels que les baies sur site et les solutions basées sur le cloud, comme Amazon FSx for NetApp ONTAP.
 * *Serveurs vCenter* : VMware vCenter est le serveur de gestion de votre environnement VMware.  Il gère les hôtes ESXi et leurs banques de données associées.  L'agent de console communique avec VMware vCenter pour gérer la réplication des données entre votre environnement local et le site de reprise après sinistre.  Cela inclut l’enregistrement des LUN et des volumes ONTAP en tant que banques de données, la reconfiguration des machines virtuelles et le démarrage et l’arrêt des machines virtuelles.
 * *Kubernetes clusters and Trident Protect*: Pour les workloads Kubernetes, Trident Protect est installé et enregistré sur chaque cluster Kubernetes que Disaster Recovery protège. Lorsque vous ajoutez un cluster Kubernetes comme site, Disaster Recovery vous guide tout au long de l’installation et de l’enregistrement de Trident Protect sur ce cluster.
@@ -189,13 +196,14 @@ Une fois que Disaster Recovery a créé et initialisé toutes les relations, à 
 [[supported-protection-targets-and-datastore-types]]
 == Cibles de protection et types de banques de données pris en charge
 
-*Types de datastore pris en charge* Disaster Recovery prend en charge les types de datastore suivants :
+*Types de datastores pris en charge*
+
+Disaster Recovery prend en charge les types de datastore suivants :
 
 * Banques de données NFS hébergées sur des volumes ONTAP FlexVol résidant sur des clusters ONTAP .
 * Banques de données du système de fichiers de machine virtuelle VMware vSphere (VMFS) utilisant le protocole iSCSI ou FC
+* Pour les charges de travail Kubernetes, la reprise après sinistre protège les volumes persistants provisionnés via NetApp Trident sur le stockage ONTAP.
 
-
-Pour les charges de travail Kubernetes, la reprise après sinistre protège les volumes persistants provisionnés via NetApp Trident sur le stockage ONTAP.
 
 *Cibles de protection prises en charge*
 
@@ -214,12 +222,12 @@ Pour les charges de travail Kubernetes, la reprise après sinistre protège les 
 
 Il pourrait être utile de comprendre certains termes liés à la reprise après sinistre.
 
+* *AppVault* : pour les workloads Kubernetes, un stockage cloud cible dans lequel Trident Protect enregistre les données de protection Kubernetes.
 * *Datastore* : un conteneur de données VMware vCenter, qui utilise un système de fichiers pour contenir les fichiers VMDK.  Les types de banques de données typiques sont NFS, VMFS, vSAN ou vVol.  Disaster Recovery prend en charge les banques de données NFS et VMFS.  Chaque banque de données VMware est hébergée sur un seul volume ONTAP ou LUN.  Disaster Recovery prend en charge les banques de données NFS et VMFS hébergées sur des volumes FlexVol résidant sur des clusters ONTAP .
 * *Plan de réplication* : un ensemble de règles sur la fréquence des sauvegardes et sur la manière de gérer les événements de basculement.  Les plans sont attribués à un ou plusieurs groupes de ressources.
 * *Objectif de point de récupération (RPO)* : La quantité maximale de perte de données acceptable en cas de sinistre.  Le RPO est défini dans la fréquence de réplication des données ou dans le calendrier de réplication du plan de réplication.
 * *Objectif de temps de récupération (RTO)* : durée maximale acceptable pour la reprise après sinistre. Le RTO est défini dans le plan de réplication et correspond au temps nécessaire pour basculer vers le site de reprise après sinistre et redémarrer toutes les machines virtuelles ou applications.
 * *Groupe de ressources* : conteneur logique qui vous permet de gérer plusieurs machines virtuelles, datastores ou ressources Kubernetes comme une seule unité. Une machine virtuelle ne peut appartenir qu’à un seul groupe de ressources à la fois. Vous pouvez créer un groupe de ressources pour chaque application ou workload que vous souhaitez protéger.
 * *Site* : conteneur logique généralement associé à un centre de données physique ou à un emplacement cloud hébergeant un ou plusieurs clusters vCenter ou Kubernetes, ainsi qu’un stockage ONTAP.
-* *AppVault* : pour les workloads Kubernetes, un stockage cloud cible dans lequel Trident Protect enregistre les données de protection Kubernetes.
 * *Trident Protect* : logiciel NetApp utilisé par Disaster Recovery pour protéger les applications Kubernetes.
 

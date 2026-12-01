@@ -15,7 +15,7 @@ summary: Avant de pouvoir créer un plan de reprise après sinistre, vous devez 
 Avant de créer un plan de reprise d'activité, ajoutez les sites que vous souhaitez protéger dans NetApp Disaster Recovery. Un site est un ensemble de serveurs vCenter ou de clusters Kubernetes, sur site ou dans le cloud. Ajoutez à la fois le site de production et le site de reprise d'activité afin que Disaster Recovery puisse coordonner les ressources utilisées pour la restauration.
 
 
-TIP: Assurez-vous que la source et la destination utilisent le même agent NetApp Console.
+TIP: Pour NetApp Console, assurez-vous que la source et la destination utilisent le même agent NetApp Console.
 
 *Rôle requis de NetApp Console* Le rôle de super administrateur ou d'administrateur de reprise après sinistre est requis pour effectuer cette tâche. link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-disaster-rec-roles.html["En savoir plus sur les rôles et les autorisations des utilisateurs dans NetApp Disaster Recovery"^]. link:https://docs.netapp.com/us-en/console-setup-admin/reference-iam-predefined-roles.html["En savoir plus sur les rôles d'accès à la NetApp Console pour tous les services"^].
 
@@ -88,7 +88,7 @@ image::site-type-toggle.png[Capture d'écran du bouton de basculement du type de
 
 . Choisissez le site auquel vous souhaitez ajouter un cluster Kubernetes. Sélectionnez le menu d'actions du site, puis **Ajouter un cluster**.
 . Sur la page Sites, sélectionnez le menu d'actions d'un site, puis *Ajouter vCenter*.
-. Vérifiez que le *site* est correct. Choisissez l'*agent de console* dans le menu déroulant.
+. Vérifiez que le *Site* est correct. Pour NetApp Console, choisissez le *Console agent* dans le menu déroulant.
 . Ajoutez l’*adresse IP vCenter*, le *numéro de port*, le *nom d’utilisateur vCenter*, et le *mot de passe vCenter*.
 +
 ** Pour Google Cloud VMware Engine, choisissez le *Projet*, la *Zone*, le *Private cloud* et le *Subnet* dans les menus déroulants.

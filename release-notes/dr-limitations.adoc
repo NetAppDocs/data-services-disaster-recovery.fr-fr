@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: release-notes/dr-limitations.html 
-keywords: disaster recovery, bluexp 
+keywords: disaster recovery, bluexp, netapp console local, discovery, issues 
 summary: 'Les limitations connues identifient les plates-formes, les appareils ou les fonctions qui ne sont pas pris en charge par cette version du service ou qui n"interagissent pas correctement avec elle.' 
 ---
 = Limitations connues dans NetApp Disaster Recovery
@@ -32,7 +32,7 @@ Parfois, la NetApp Console ne détecte pas les clusters Amazon FSx for NetApp ON
 
 Si vous devez supprimer le cluster ONTAP FSx de NetApp Disaster Recovery, procédez comme suit :
 
-. Dans l'agent de NetApp Console , utilisez les options de connectivité de votre fournisseur de cloud, connectez-vous à la machine virtuelle Linux sur laquelle l'agent de console s'exécute, redémarrez le service « occm » à l'aide de l' `docker restart occm` commande.
+. Pour les déploiements de NetApp Console, dans l’agent NetApp Console, utilisez les options de connectivité de votre fournisseur de cloud, connectez-vous à la machine virtuelle Linux sur laquelle l’agent Console s’exécute, puis redémarrez le service "occm" à l’aide de la commande  `docker restart occm`.
 
 
 Se référer à https://docs.netapp.com/us-en/console-setup-admin/task-managing-connectors.html#connect-to-the-linux-vm["Gérer les agents de console existants"^] .
@@ -54,4 +54,14 @@ Cela redécouvre le magasin de données, ses machines virtuelles et sa relation 
 
 * Après avoir exécuté un test de basculement, vous devez attendre au moins 52 heures avant de pouvoir supprimer le volume cloné.  Vous devez supprimer le volume manuellement.  Après 52 heures, vous pourrez tester à nouveau le basculement.
 * Si une quelconque étape de l'opération de montage échoue, le basculement ne réussira pas et les tâches expireront.  Il faut jusqu'à trois jours à Google pour examiner le problème, période pendant laquelle toutes les opérations liées au stockage de données sur vCenter sont bloquées.
+
+
+
+
+[[limitations-with-netapp-console-local]]
+== Limites de NetApp Console local
+
+* Les notifications par e-mail ne sont pas prises en charge dans les déploiements locaux de NetApp Console.
+* Seule la reprise après sinistre d’un environnement sur site vers un autre environnement sur site est prise en charge.
+* Vous devez utiliser une licence bring-your-own-license (BYOL) pour NetApp Console local.
 

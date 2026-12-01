@@ -1,0 +1,14 @@
+= NetApp Console : support local
+:allow-uri-read: 
+
+
+
+
+[[netapp-console-local-support]]
+=== NetApp Console : support local
+
+NetApp Disaster Recovery est désormais pris en charge avec NetApp Console local. NetApp Console local s'exécute dans votre propre infrastructure, ce qui permet à votre équipe de contrôler le déploiement, la connectivité et les opérations quotidiennes.
+
+Avec NetApp Console local, vous pouvez exécuter une reprise après incident de site à site sans avoir à déployer d'agent Console.
+
+Pour commencer à utiliser NetApp Console local, consultez link:https://docs.netapp.com/us-en/console-local/task-install-agent-on-prem-ova.html["installer NetApp Console local"^]. Pour connaître les exigences spécifiques à Disaster Recovery, consultez link:https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-intro.html["Découvrez la reprise après sinistre"^].
