@@ -2886,4 +2886,5 @@
   <block id="3303dccb394959021ffcec8b49d1bf9a" category="list-text">Saisissez un *Nom* pour l'AppVault.</block>
   <block id="94ec453f75ccc735a44d8738e14718e4" category="list-text">Pour les déploiements NetApp Console, sélectionnez le *Console agent* auquel AppVault doit être connecté. Pour NetApp Console local, aucun Console agent n'est requis.</block>
   <block id="f3d976799ce3c0991c9700c16f76085e" category="list-text">Pour les déploiements NetApp Console, sélectionnez le *Console agent* auquel la AppVault doit être connectée.</block>
+  <block id="5a333e095a922b58c4ae93e0731a100b" category="admonition">Pour les charges de travail VMware, l'adresse MAC (Media Access Control) de la machine virtuelle source est conservée lors du basculement et du rétablissement.</block>
 </blocks>

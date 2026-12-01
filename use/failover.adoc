@@ -109,6 +109,9 @@ Le processus de basculement comprend les opérations suivantes. Les opérations 
 
 
 
+NOTE: Pour les charges de travail VMware, l'adresse MAC (Media Access Control) de la machine virtuelle source est conservée lors du basculement et du rétablissement.
+
+
 TIP: Pour les workloads VMware, une fois le basculement démarré, vous pouvez voir les VM récupérées dans le vCenter du site de reprise après sinistre (VM, réseaux et datastores). Par défaut, les VM sont récupérées dans le dossier Workload.
 
 [role="tabbed-block"]
